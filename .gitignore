@@ -1,0 +1,10 @@
+/target
+**/target
+dist/
+*.zip
+*.png
+!docs/*.png
+*.log
+ref/
+slicecast-cache/
+D:/slicecast/

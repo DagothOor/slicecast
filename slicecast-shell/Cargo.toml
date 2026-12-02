@@ -1,0 +1,23 @@
+﻿[package]
+name = "slicecast-shell"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "slicecast_shell"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_LibraryLoader",
+] }
+png = "0.17"
+windows-core = "0.58"
+
+[profile.release]
+opt-level = 2

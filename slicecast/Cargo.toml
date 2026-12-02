@@ -1,0 +1,17 @@
+﻿[package]
+name = "slicecast"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "slicecast"
+path = "src/main.rs"
+
+[dependencies]
+png = "0.17"
+rayon = "1.10"
+wgpu = "23"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+winit = "0.30"
+
