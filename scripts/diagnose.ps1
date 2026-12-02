@@ -105,7 +105,8 @@ Say ""
 # --- 4. движок: рендер миниатюры напрямую
 Say "--- движок ---"
 if (-not $TestFile) {
-    $cand = Get-ChildItem "D:\SLAPrints" -Filter *.pwmo -ErrorAction SilentlyContinue | Select-Object -First 1
+    $scan = if ($env:SLICECAST_TEST_DIR) { $env:SLICECAST_TEST_DIR } else { Join-Path $PSScriptRoot ".." }
+    $cand = Get-ChildItem $scan -Recurse -Filter *.pwmo -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($cand) { $TestFile = $cand.FullName }
 }
 if ($TestFile -and (Test-Path $TestFile) -and (Test-Path $Exe)) {
